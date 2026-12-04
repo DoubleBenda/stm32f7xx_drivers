@@ -7,13 +7,6 @@
 
 #include "stm32f746xx.h"
 
-void delay(void)
-{
-	for(uint32_t i = 0; i < 500000; i++)
-	{
-
-	}
-}
 
 int main(void)
 {
@@ -42,7 +35,7 @@ int main(void)
 				GPIO_Led.GPIO_PinConfig.GPIO_PinNumber
 				);
 
-		delay();
+		delay(5000);
 	}
 
 

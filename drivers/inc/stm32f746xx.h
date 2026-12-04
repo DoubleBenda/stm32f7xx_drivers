@@ -48,7 +48,6 @@
 #define FLAG_SET SET
 #define FLAG_RESET RESET
 
-
 /*
 * Definizione degli indirizzi base delle porzioni di memoria
 */
@@ -465,6 +464,11 @@ typedef struct
 #define SPI_SR_FRE			8
 #define SPI_SR_FRLVL		9
 #define SPI_SR_FTLVL		11
+
+/***************************************************************************************
+* 						Utility Functions
+****************************************************************************************/
+void delay(uint32_t delayAmount);
 
 #endif /* INC_STM32F746XX_H_ */
 

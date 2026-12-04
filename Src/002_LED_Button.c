@@ -7,14 +7,6 @@
 
 #include "stm32f746xx.h"
 
-void delay(void)
-{
-	for(uint32_t i = 0; i < 50000; i++)
-	{
-
-	}
-}
-
 int main(void)
 {
 	// Creiamo variabili Handle per le porte GPIO che ci interessano, una per il LED e l'altra per il Bottone
