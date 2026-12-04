@@ -123,6 +123,8 @@ void SPI_PeripheralControl(SPI_RegDef_t *pSPIx, uint8_t EnableOrDisable);
 
 void SPI_SSI_Config(SPI_RegDef_t *pSPIx, uint8_t EnableOrDisable);
 
+void SPI_SSOE_Config(SPI_RegDef_t *pSPIx, uint8_t EnableOrDisable);
+
 /*********************************************************************
  * @fn      		  - SPI_DeInit
  *
@@ -140,6 +142,9 @@ void SPI_Init(SPI_Handle_t *pSPIHandle);
  * @param[in]         - base address of the spi peripheral
  */
 void SPI_DeInit(SPI_RegDef_t *pSPIx);
+
+
+uint8_t SPI_GetFlagStatus(SPI_RegDef_t *pSPIx, uint32_t FlagName);
 
 /*
 * Data Send and Receive

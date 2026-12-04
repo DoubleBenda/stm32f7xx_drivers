@@ -56,6 +56,17 @@ void SPI_SSI_Config(SPI_RegDef_t *pSPIx, uint8_t EnableOrDisable)
 	}
 }
 
+void SPI_SSOE_Config(SPI_RegDef_t *pSPIx, uint8_t EnableOrDisable)
+{
+	if(EnableOrDisable == ENABLE)
+	{
+		pSPIx->CR2 |= (1U << SPI_CR2_SSOE);
+	}
+	else
+	{
+		pSPIx->CR2 &= ~(1U << SPI_CR2_SSOE);
+	}
+}
 
 /*
 * Init and De-Init
