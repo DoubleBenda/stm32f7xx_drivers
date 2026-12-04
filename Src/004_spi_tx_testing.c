@@ -68,6 +68,7 @@ void SPI2_Inits()
 	SPI2Handle.SPIConfig.SSM = SPI_SSM_DI;
 
 	SPI_Init(&SPI2Handle);
+	SPI2->CR2 |= (1U << SPI_CR2_SSOE) | (1U << SPI_CR2_NSSP);
 }
 
 int main(void)
@@ -78,7 +79,6 @@ int main(void)
 	SPI_GPIO_Inits();
 
 	SPI2_Inits();
-	SPI2->CR2 |= (1U << SPI_CR2_SSOE) | (1U << SPI_CR2_NSSP);
 
 	// Enable the SPI2 peripheral
 	SPI_PeripheralControl(SPI2, ENABLE);
@@ -88,5 +88,10 @@ int main(void)
 		SPI_SendData(SPI2,(uint8_t*)user_data,strlen(user_data));
 	}
 
+	/*
+	while(SPI_GetFlagStatus(SPI2Handle.pSPIx, SPI_BSY_FLAG));
+	// Disable the SPI2 peripheral
+	SPI_PeripheralControl(SPI2Handle.pSPIx, DISABLE);
+	*/
 	return 0;
 }
