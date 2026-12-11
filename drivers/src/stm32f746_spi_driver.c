@@ -192,7 +192,41 @@ void SPI_SendData(SPI_RegDef_t *pSPIx, uint8_t *pTxBuffer, uint32_t lenght)
 
 void SPI_ReceiveData(SPI_RegDef_t *pSPIx, uint8_t *pRxBuffer, uint32_t lenght)
 {
+	// Blocking Call
 
+	//2. Check the Data Size fields in CR2
+	uint8_t dataSize = (uint8_t)((pSPIx->CR2 >> 8U) & 0xFU);
+	if ((dataSize > 7U) && ((lenght & 1U) != 0U))
+	{
+	    return;
+	}
+
+	uint16_t data = 0U;
+
+	while(lenght > 0)
+	{
+		//1. Wait until RXNE is set
+		while(SPI_GetFlagStatus(pSPIx, SPI_RXNE_FLAG) == FLAG_RESET);
+
+		if(dataSize > 7U)
+		{
+			data = *((volatile uint16_t*)&pSPIx->DR);
+
+			pRxBuffer[0] = (uint8_t)data;
+			pRxBuffer[1] = (uint8_t)(data >> 8U);
+
+
+			pRxBuffer += 2;
+			lenght -= 2;
+		}
+		else
+		{
+			*pRxBuffer = *((volatile uint8_t*)&pSPIx->DR);
+
+			pRxBuffer++;
+			lenght--;
+		}
+	}
 }
 
 /*
