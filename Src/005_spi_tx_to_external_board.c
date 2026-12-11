@@ -12,11 +12,8 @@
 /* Utilizziamo la periferica SPI2
  * *
  * 	PI0  : 	SPI2_NSS
- *
  * 	PI1 : 	SPI2_SCK
- *
  * 	PB14 : 	SPI2_MISO
- *
  *	PB15 : 	SPI2_MOSI
  *
  *	ALT Function Mode : 5
@@ -61,14 +58,14 @@ void SPI2_Inits(SPI_Handle_t* pSPIHandle)
 	pSPIHandle->pSPIx = SPI2;
 	pSPIHandle->SPIConfig.BusConfig = SPI_BUS_CONFIG_FULLDUPLEX;
 	pSPIHandle->SPIConfig.DeviceMode = SPI_DEVICE_MODE_MASTER;
-	pSPIHandle->SPIConfig.SclkSpeed = SPI_SCLK_SPEED_DIV_128; // generate serial clock of 8 MHz
+	pSPIHandle->SPIConfig.SclkSpeed = SPI_SCLK_SPEED_DIV_8; // generate serial clock of 8 MHz
 	pSPIHandle->SPIConfig.DFF = SPI_DFF_8BITS;
 	pSPIHandle->SPIConfig.CPOL = SPI_CPOL_LOW;
 	pSPIHandle->SPIConfig.CPHA = SPI_CPHA_LOW;
 	pSPIHandle->SPIConfig.SSM = SPI_SSM_DI;	// Hardware slave management
 
 	SPI_Init(pSPIHandle);
-	//SPI2->CR2 |= (1U << SPI_CR2_SSOE) | (1U << SPI_CR2_NSSP);
+	SPI2->CR2 |= (1U << SPI_CR2_SSOE) | (1U << SPI_CR2_NSSP);
 }
 
 void GPIO_ButtonInit(GPIO_Handle_t* pGPIOButton, GPIO_Handle_t* pGPIOLed)
@@ -131,6 +128,7 @@ int main(void)
 			// first send message lenght information
 			uint8_t dataLen = strlen(user_data);
 			SPI_SendData(SPI2Handle.pSPIx, &dataLen, 1U);
+			delay(1);
 
 			// Then Send The Actual Data
 			SPI_SendData(SPI2Handle.pSPIx,(uint8_t*)user_data,strlen(user_data));
